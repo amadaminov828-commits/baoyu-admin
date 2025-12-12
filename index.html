@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Baoyu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      @media print {
+        /* Reset all visibility */
+        body * {
+          visibility: hidden;
+        }
+
+        /* Make only the print area visible */
+        #print-area-wrapper, 
+        #print-area-wrapper * {
+          visibility: visible;
+        }
+
+        /* Position the print area to top-left of the page */
+        #print-area-wrapper {
+          position: fixed;
+          left: 0;
+          top: 0;
+          width: 100%;
+          margin: 0;
+          padding: 20px; /* Optional padding for print */
+          background: white;
+          color: black;
+          z-index: 99999;
+        }
+
+        /* Hide items explicitly marked as no-print */
+        .no-print, .no-print * {
+          display: none !important;
+        }
+
+        /* Remove shadows for cleaner print */
+        .shadow, .shadow-lg, .shadow-xl, .shadow-2xl {
+          box-shadow: none !important;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "vite": "https://esm.sh/vite@^7.2.7",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
